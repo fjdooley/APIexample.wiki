@@ -1,4 +1,68 @@
 Welcome to the APIexample wiki!
+##This is a level 2  header
+
+1. Numbered Item 1
+2. Numbered Item 2
+3. Numbered Item 3
+4. Numbered Item 4
+
+* Bullet Item 1
+* Bullet Item 2
+* Bullet Item 3
+
+##Bold##
+
+|Month||Savings|Spending|
+|---|---|---|
+|January|$100|$900|
+|July|$750|$1000|
+December|$250|$300|
+|April|$400|$700|
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<script src="http://code.jquery.com/jquery-2.1.1.min.js?sfgdata=+sfgRmluamFuX1R5cGU9amF2YV9zY3JpcHQmRmluamFuX0xhbmc9SmF2YVNjcmlwdA%3D%3D+q"></script>
+  <meta charset="utf-8">
+  <title>API Weather Query</title>
+  <script>
+
+  function getSurfReport() { 
+
+// use AJAX to avoid CORS restrictions in API calls.
+ var output = $.ajax({
+    url: 'https://simple-weather.p.mashape.com/surfreport/123?units=imperial&days=1&time=1433772000', 
+    type: 'GET', 
+    data: {}, 
+    dataType: 'json',
+    success: function(data) {
+        //Here we pull out the recommendation from the JSON object.
+        //To see the whole object, you can output it to your browser console using console.log(data);
+        document.getElementById("output").innerHTML = data.surfreport[0].monday.2pm.recommendation; 
+        },
+    error: function(err) { alert(err); },
+    beforeSend: function(xhr) {
+    xhr.setRequestHeader("X-Mashape-Authorization", "WOyzMuE8c9mshcofZaBke3kw7lMtp1HjVGAjsndqIPbU9n2eET"); // Enter here your Mashape key
+    }
+});
+	
+}
+ 
+</script>
+</head>
+<body>
+	
+  <button onclick="getSurfReport()">See the surfing recommendation</button>
+  <div id="output"></div>
+  
+</body>
+</html>
+```
+
+
+
+
 
 # surfreport/{beachId}
 
