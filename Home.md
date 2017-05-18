@@ -12,12 +12,11 @@ Welcome to the APIexample wiki!
 
 ##Bold##
 
-|Month||Savings|Spending|
-|---|---|---|
-|January|$100|$900|
-|July|$750|$1000|
-December|$250|$300|
-|April|$400|$700|
+|Field 1 | Field 2|
+|----------|------------|
+| **Item1** | Some stuff. | 
+| **Item 2** |Some more stuff. | 
+
 
 ```html
 <!DOCTYPE html>
